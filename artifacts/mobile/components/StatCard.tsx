@@ -14,13 +14,6 @@ interface Props {
   delay?: number;
 }
 
-function getAmountFontSize(value: number): number {
-  const len = formatNumber(value).replace(/\s/g, '').length;
-  if (len <= 5) return 16;
-  if (len <= 8) return 13;
-  return 11;
-}
-
 export default function StatCard({ title, amount, color, icon, onPress, delay = 0 }: Props) {
   const colors = useColors();
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -39,8 +32,6 @@ export default function StatCard({ title, amount, color, icon, onPress, delay = 
   const handlePressOut = () =>
     Animated.timing(scaleAnim, { toValue: 1, duration: 100, useNativeDriver: true }).start();
 
-  const fontSize = getAmountFontSize(amount);
-
   return (
     <Animated.View
       style={[
@@ -58,7 +49,11 @@ export default function StatCard({ title, amount, color, icon, onPress, delay = 
           <Feather name={icon} size={18} color={color} />
         </View>
         <Text style={[styles.title, { color: colors.mutedForeground }]}>{title}</Text>
-        <Text style={[styles.amount, { color: colors.foreground, fontSize }]}>
+        <Text
+          style={[styles.amount, { color: colors.foreground }]}
+          numberOfLines={1}
+          ellipsizeMode="tail"
+        >
           {formatNumber(amount)}
         </Text>
         <Text style={[styles.currency, { color: colors.mutedForeground }]}>DZD</Text>
@@ -99,6 +94,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.2,
   },
   amount: {
+    fontSize: 16,
     fontFamily: 'Inter_700Bold',
     letterSpacing: -0.3,
   },

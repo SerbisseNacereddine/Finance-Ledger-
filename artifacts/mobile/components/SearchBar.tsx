@@ -49,5 +49,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     padding: 0,
     margin: 0,
-  },
+    outlineWidth: 0,
+  } as any,
 });
