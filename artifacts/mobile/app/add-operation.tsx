@@ -128,16 +128,16 @@ export default function AddOperationScreen() {
                   style={[
                     styles.chip,
                     active
-                      ? { backgroundColor: opt.color + '18', borderColor: opt.color }
-                      : { backgroundColor: 'transparent', borderColor: colors.border },
+                      ? { backgroundColor: opt.color, borderColor: opt.color }
+                      : { backgroundColor: 'rgba(0,0,0,0.06)', borderColor: 'transparent' },
                   ]}
                   onPress={() => setType(opt.value)}
-                  activeOpacity={0.7}
+                  activeOpacity={0.75}
                 >
                   <Text
                     style={[
                       styles.chipText,
-                      { color: active ? opt.color : colors.mutedForeground },
+                      { color: active ? '#fff' : colors.mutedForeground },
                     ]}
                   >
                     {opt.label}

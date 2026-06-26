@@ -29,27 +29,15 @@ export default function StatCard({ title, amount, color, icon, onPress, delay = 
 
   useEffect(() => {
     Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 400,
-        delay,
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideAnim, {
-        toValue: 0,
-        duration: 400,
-        delay,
-        useNativeDriver: true,
-      }),
+      Animated.timing(fadeAnim, { toValue: 1, duration: 400, delay, useNativeDriver: true }),
+      Animated.timing(slideAnim, { toValue: 0, duration: 400, delay, useNativeDriver: true }),
     ]).start();
   }, []);
 
-  const handlePressIn = () => {
+  const handlePressIn = () =>
     Animated.timing(scaleAnim, { toValue: 0.96, duration: 100, useNativeDriver: true }).start();
-  };
-  const handlePressOut = () => {
+  const handlePressOut = () =>
     Animated.timing(scaleAnim, { toValue: 1, duration: 100, useNativeDriver: true }).start();
-  };
 
   const fontSize = getAmountFontSize(amount);
 
@@ -57,10 +45,7 @@ export default function StatCard({ title, amount, color, icon, onPress, delay = 
     <Animated.View
       style={[
         styles.wrapper,
-        {
-          opacity: fadeAnim,
-          transform: [{ translateY: slideAnim }, { scale: scaleAnim }],
-        },
+        { opacity: fadeAnim, transform: [{ translateY: slideAnim }, { scale: scaleAnim }] },
       ]}
     >
       <Pressable
@@ -91,6 +76,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 14,
     paddingBottom: 20,
+    height: 118,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,

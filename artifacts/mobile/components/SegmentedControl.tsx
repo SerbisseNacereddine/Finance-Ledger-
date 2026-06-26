@@ -5,9 +5,10 @@ import { useColors } from '@/hooks/useColors';
 import { TimeFilter } from '@/types';
 
 const OPTIONS: { label: string; value: TimeFilter }[] = [
-  { label: 'Today', value: 'today' },
-  { label: 'Month', value: 'month' },
-  { label: 'Year', value: 'year' },
+  { label: 'Today',    value: 'today' },
+  { label: 'Month',   value: 'month' },
+  { label: 'Year',    value: 'year' },
+  { label: 'All Time', value: 'all' },
 ];
 
 interface Props {
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   label: {
-    fontSize: 13,
+    fontSize: 12,
     fontFamily: 'Inter_500Medium',
   },
   activeLabel: {

@@ -20,6 +20,9 @@ export function filterByTime(operations: Operation[], filter: TimeFilter): Opera
     if (filter === 'year') {
       return date.getFullYear() === now.getFullYear();
     }
+    if (filter === 'all') {
+      return true;
+    }
     return true;
   });
 }

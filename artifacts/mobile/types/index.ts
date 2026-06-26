@@ -1,5 +1,5 @@
 export type OperationType = 'income' | 'expense' | 'debt' | 'lent';
-export type TimeFilter = 'today' | 'month' | 'year';
+export type TimeFilter = 'today' | 'month' | 'year' | 'all';
 
 export interface Operation {
   id: string;
