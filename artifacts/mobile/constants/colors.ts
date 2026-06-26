@@ -30,6 +30,7 @@ const colors = {
     income: '#22C55E',
     expense: '#EF4444',
     debt: '#F97316',
+    lent: '#8B5CF6',
   },
 
   dark: {
@@ -63,6 +64,7 @@ const colors = {
     income: '#22C55E',
     expense: '#EF4444',
     debt: '#F97316',
+    lent: '#8B5CF6',
   },
 
   radius: 20,

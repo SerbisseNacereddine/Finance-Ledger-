@@ -1,4 +1,4 @@
-export type OperationType = 'income' | 'expense' | 'debt';
+export type OperationType = 'income' | 'expense' | 'debt' | 'lent';
 export type TimeFilter = 'today' | 'month' | 'year';
 
 export interface Operation {

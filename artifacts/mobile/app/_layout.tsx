@@ -34,6 +34,10 @@ function RootLayoutNav() {
         options={{ presentation: 'card', animation: 'slide_from_right' }}
       />
       <Stack.Screen
+        name="lent"
+        options={{ presentation: 'card', animation: 'slide_from_right' }}
+      />
+      <Stack.Screen
         name="add-operation"
         options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
       />

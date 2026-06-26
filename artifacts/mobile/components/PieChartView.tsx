@@ -27,16 +27,18 @@ interface Props {
   income: number;
   expense: number;
   debt: number;
+  lent: number;
 }
 
-export default function PieChartView({ income, expense, debt }: Props) {
+export default function PieChartView({ income, expense, debt, lent }: Props) {
   const colors = useColors();
-  const total = income + expense + debt;
+  const total = income + expense + debt + lent;
 
   const slices: Slice[] = [
-    { value: income, color: '#22C55E', label: 'Income' },
+    { value: income,  color: '#22C55E', label: 'Income' },
     { value: expense, color: '#EF4444', label: 'Expense' },
-    { value: debt, color: '#F97316', label: 'Debt' },
+    { value: debt,    color: '#F97316', label: 'Debt' },
+    { value: lent,    color: '#8B5CF6', label: 'Lent' },
   ].filter((s) => s.value > 0);
 
   const size = 180;
@@ -49,14 +51,8 @@ export default function PieChartView({ income, expense, debt }: Props) {
     return (
       <View style={styles.emptyContainer}>
         <Svg width={size} height={size}>
-          <Path
-            d={slicePath(cx, cy, r, 0, 359.99)}
-            fill={colors.muted}
-          />
-          <Path
-            d={slicePath(cx, cy, innerR, 0, 359.99)}
-            fill={colors.card}
-          />
+          <Path d={slicePath(cx, cy, r, 0, 359.99)} fill={colors.muted} />
+          <Path d={slicePath(cx, cy, innerR, 0, 359.99)} fill={colors.card} />
         </Svg>
         <Text style={[styles.emptyText, { color: colors.mutedForeground }]}>No data</Text>
       </View>
@@ -96,9 +92,7 @@ export default function PieChartView({ income, expense, debt }: Props) {
           <View key={s.label} style={styles.legendItem}>
             <View style={[styles.dot, { backgroundColor: s.color }]} />
             <View>
-              <Text style={[styles.legendLabel, { color: colors.mutedForeground }]}>
-                {s.label}
-              </Text>
+              <Text style={[styles.legendLabel, { color: colors.mutedForeground }]}>{s.label}</Text>
               <Text style={[styles.legendAmount, { color: colors.foreground }]}>
                 {Math.round((s.value / total) * 100)}%
               </Text>
@@ -111,60 +105,16 @@ export default function PieChartView({ income, expense, debt }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    gap: 20,
-  },
-  chartWrap: {
-    position: 'relative',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  centerLabel: {
-    position: 'absolute',
-    alignItems: 'center',
-  },
-  centerTotal: {
-    fontSize: 11,
-    fontFamily: 'Inter_400Regular',
-  },
-  centerAmount: {
-    fontSize: 12,
-    fontFamily: 'Inter_700Bold',
-    textAlign: 'center',
-  },
-  legend: {
-    flexDirection: 'row',
-    gap: 24,
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-  },
-  legendItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  dot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  legendLabel: {
-    fontSize: 12,
-    fontFamily: 'Inter_400Regular',
-  },
-  legendAmount: {
-    fontSize: 13,
-    fontFamily: 'Inter_600SemiBold',
-  },
-  emptyContainer: {
-    alignItems: 'center',
-    gap: 8,
-  },
-  emptyText: {
-    fontSize: 13,
-    fontFamily: 'Inter_400Regular',
-    position: 'absolute',
-    bottom: 0,
-  },
+  container: { alignItems: 'center', gap: 20 },
+  chartWrap: { position: 'relative', alignItems: 'center', justifyContent: 'center' },
+  centerLabel: { position: 'absolute', alignItems: 'center' },
+  centerTotal: { fontSize: 11, fontFamily: 'Inter_400Regular' },
+  centerAmount: { fontSize: 12, fontFamily: 'Inter_700Bold', textAlign: 'center' },
+  legend: { flexDirection: 'row', gap: 16, flexWrap: 'wrap', justifyContent: 'center' },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  legendLabel: { fontSize: 11, fontFamily: 'Inter_400Regular' },
+  legendAmount: { fontSize: 12, fontFamily: 'Inter_600SemiBold' },
+  emptyContainer: { alignItems: 'center', gap: 8 },
+  emptyText: { fontSize: 13, fontFamily: 'Inter_400Regular', position: 'absolute', bottom: 0 },
 });

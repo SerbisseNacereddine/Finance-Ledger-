@@ -1,9 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  Alert,
   Platform,
   Pressable,
   ScrollView,
@@ -15,14 +14,16 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import ConfirmDialog from '@/components/ConfirmDialog';
 import { useOperations } from '@/contexts/OperationsContext';
 import { useColors } from '@/hooks/useColors';
-import { Operation, OperationType } from '@/types';
+import { OperationType } from '@/types';
 
-const TYPE_OPTIONS: { label: string; value: OperationType; color: string }[] = [
-  { label: 'Income', value: 'income', color: '#22C55E' },
-  { label: 'Expense', value: 'expense', color: '#EF4444' },
-  { label: 'Debt', value: 'debt', color: '#F97316' },
+const TYPE_OPTIONS: { label: string; sublabel: string; value: OperationType; color: string }[] = [
+  { label: 'Income',   sublabel: 'Money received',       value: 'income',  color: '#22C55E' },
+  { label: 'Expense',  sublabel: 'Money spent',           value: 'expense', color: '#EF4444' },
+  { label: 'Debt',     sublabel: 'Money borrowed',        value: 'debt',    color: '#F97316' },
+  { label: 'Lent',     sublabel: 'Money given to others', value: 'lent',    color: '#8B5CF6' },
 ];
 
 function formatDateInput(date: Date): string {
@@ -33,7 +34,7 @@ export default function AddOperationScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id?: string }>();
-  const { operations, addOperation, updateOperation } = useOperations();
+  const { operations, addOperation, updateOperation, deleteOperation } = useOperations();
 
   const existing = id ? operations.find((o) => o.id === id) : null;
   const isEdit = !!existing;
@@ -47,6 +48,7 @@ export default function AddOperationScreen() {
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -58,10 +60,7 @@ export default function AddOperationScreen() {
 
   const handleSave = async () => {
     const e = validate();
-    if (Object.keys(e).length > 0) {
-      setErrors(e);
-      return;
-    }
+    if (Object.keys(e).length > 0) { setErrors(e); return; }
     setSaving(true);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     try {
@@ -79,9 +78,16 @@ export default function AddOperationScreen() {
       }
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       router.back();
-    } catch (err) {
+    } catch {
       setSaving(false);
     }
+  };
+
+  const handleDelete = async () => {
+    if (!existing) return;
+    await deleteOperation(existing.id);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    router.back();
   };
 
   const webPadTop = Platform.OS === 'web' ? 67 : insets.top;
@@ -95,9 +101,18 @@ export default function AddOperationScreen() {
         <Text style={[styles.headerTitle, { color: colors.foreground }]}>
           {isEdit ? 'Edit Operation' : 'New Operation'}
         </Text>
-        <Pressable onPress={handleSave} style={styles.headerBtn} disabled={saving}>
-          <Feather name="check" size={22} color="#1A237E" />
-        </Pressable>
+        {isEdit ? (
+          <Pressable
+            onPress={() => setShowDeleteConfirm(true)}
+            style={styles.headerBtn}
+          >
+            <Feather name="trash-2" size={20} color="#EF4444" />
+          </Pressable>
+        ) : (
+          <Pressable onPress={handleSave} style={styles.headerBtn} disabled={saving}>
+            <Feather name="check" size={22} color="#1A237E" />
+          </Pressable>
+        )}
       </View>
 
       <ScrollView
@@ -107,27 +122,32 @@ export default function AddOperationScreen() {
       >
         <View style={[styles.card, { backgroundColor: colors.card }]}>
           <Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>TYPE</Text>
-          <View style={styles.typeRow}>
-            {TYPE_OPTIONS.map((opt) => (
-              <TouchableOpacity
-                key={opt.value}
-                style={[
-                  styles.typeBtn,
-                  { borderColor: type === opt.value ? opt.color : colors.border },
-                  type === opt.value && { backgroundColor: opt.color + '15' },
-                ]}
-                onPress={() => setType(opt.value)}
-              >
-                <Text
+          <View style={styles.typeGrid}>
+            {TYPE_OPTIONS.map((opt) => {
+              const active = type === opt.value;
+              return (
+                <TouchableOpacity
+                  key={opt.value}
                   style={[
-                    styles.typeBtnText,
-                    { color: type === opt.value ? opt.color : colors.mutedForeground },
+                    styles.typeBtn,
+                    { borderColor: active ? opt.color : colors.border },
+                    active && { backgroundColor: opt.color + '12' },
                   ]}
+                  onPress={() => setType(opt.value)}
                 >
-                  {opt.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <View style={[styles.typeDot, { backgroundColor: opt.color }]} />
+                  <View style={styles.typeLabelWrap}>
+                    <Text style={[styles.typeBtnLabel, { color: active ? opt.color : colors.foreground }]}>
+                      {opt.label}
+                    </Text>
+                    <Text style={[styles.typeBtnSub, { color: colors.mutedForeground }]}>
+                      {opt.sublabel}
+                    </Text>
+                  </View>
+                  {active && <Feather name="check" size={14} color={opt.color} />}
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </View>
 
@@ -137,10 +157,7 @@ export default function AddOperationScreen() {
           <View style={styles.field}>
             <Text style={[styles.label, { color: colors.foreground }]}>Title *</Text>
             <TextInput
-              style={[
-                styles.input,
-                { color: colors.foreground, borderColor: errors.title ? '#EF4444' : colors.border },
-              ]}
+              style={[styles.input, { color: colors.foreground, borderColor: errors.title ? '#EF4444' : colors.border }]}
               value={title}
               onChangeText={(v) => { setTitle(v); setErrors((e) => ({ ...e, title: '' })); }}
               placeholder="e.g. Salary, Groceries"
@@ -181,11 +198,7 @@ export default function AddOperationScreen() {
           <View style={styles.field}>
             <Text style={[styles.label, { color: colors.foreground }]}>Note (optional)</Text>
             <TextInput
-              style={[
-                styles.input,
-                styles.textArea,
-                { color: colors.foreground, borderColor: colors.border },
-              ]}
+              style={[styles.input, styles.textArea, { color: colors.foreground, borderColor: colors.border }]}
               value={note}
               onChangeText={setNote}
               placeholder="Add a note..."
@@ -204,7 +217,26 @@ export default function AddOperationScreen() {
         >
           <Text style={styles.saveBtnText}>{isEdit ? 'Save Changes' : 'Add Operation'}</Text>
         </TouchableOpacity>
+
+        {isEdit && (
+          <TouchableOpacity
+            style={[styles.deleteBtn, { borderColor: '#EF4444' }]}
+            onPress={() => setShowDeleteConfirm(true)}
+            activeOpacity={0.8}
+          >
+            <Feather name="trash-2" size={16} color="#EF4444" />
+            <Text style={styles.deleteBtnText}>Delete Operation</Text>
+          </TouchableOpacity>
+        )}
       </ScrollView>
+
+      <ConfirmDialog
+        visible={showDeleteConfirm}
+        title="Delete Operation"
+        message={`"${existing?.title}" will be permanently removed and all totals will be recalculated.`}
+        onConfirm={handleDelete}
+        onCancel={() => setShowDeleteConfirm(false)}
+      />
     </View>
   );
 }
@@ -224,28 +256,28 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 20,
     padding: 20,
-    gap: 16,
+    gap: 14,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 8,
     elevation: 2,
   },
-  sectionTitle: {
-    fontSize: 11,
-    fontFamily: 'Inter_600SemiBold',
-    letterSpacing: 1,
-    marginBottom: -4,
-  },
-  typeRow: { flexDirection: 'row', gap: 8 },
+  sectionTitle: { fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1 },
+  typeGrid: { gap: 8 },
   typeBtn: {
-    flex: 1,
-    paddingVertical: 10,
-    borderRadius: 12,
-    borderWidth: 1.5,
+    flexDirection: 'row',
     alignItems: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    borderRadius: 13,
+    borderWidth: 1.5,
+    gap: 10,
   },
-  typeBtnText: { fontSize: 14, fontFamily: 'Inter_600SemiBold' },
+  typeDot: { width: 8, height: 8, borderRadius: 4, flexShrink: 0 },
+  typeLabelWrap: { flex: 1 },
+  typeBtnLabel: { fontSize: 14, fontFamily: 'Inter_600SemiBold' },
+  typeBtnSub: { fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 1 },
   field: { gap: 6 },
   label: { fontSize: 13, fontFamily: 'Inter_500Medium' },
   input: {
@@ -284,4 +316,14 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   saveBtnText: { color: '#fff', fontSize: 16, fontFamily: 'Inter_700Bold' },
+  deleteBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    paddingVertical: 14,
+  },
+  deleteBtnText: { color: '#EF4444', fontSize: 15, fontFamily: 'Inter_600SemiBold' },
 });

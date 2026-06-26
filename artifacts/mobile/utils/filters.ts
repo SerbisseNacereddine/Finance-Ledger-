@@ -32,12 +32,14 @@ export function computeTotals(operations: Operation[]) {
   let income = 0;
   let expense = 0;
   let debt = 0;
+  let lent = 0;
   for (const op of operations) {
     if (op.type === 'income') income += op.amount;
     else if (op.type === 'expense') expense += op.amount;
     else if (op.type === 'debt') debt += op.amount;
+    else if (op.type === 'lent') lent += op.amount;
   }
-  return { income, expense, debt, balance: income - expense + debt };
+  return { income, expense, debt, lent, balance: income - expense + debt - lent };
 }
 
 export function groupByHour(operations: Operation[]): { label: string; value: number }[] {
