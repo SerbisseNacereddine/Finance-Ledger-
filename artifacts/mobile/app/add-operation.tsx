@@ -19,11 +19,11 @@ import { useOperations } from '@/contexts/OperationsContext';
 import { useColors } from '@/hooks/useColors';
 import { OperationType } from '@/types';
 
-const TYPE_OPTIONS: { label: string; sublabel: string; value: OperationType; color: string }[] = [
-  { label: 'Income',   sublabel: 'Money received',       value: 'income',  color: '#22C55E' },
-  { label: 'Expense',  sublabel: 'Money spent',           value: 'expense', color: '#EF4444' },
-  { label: 'Debt',     sublabel: 'Money borrowed',        value: 'debt',    color: '#F97316' },
-  { label: 'Lent',     sublabel: 'Money given to others', value: 'lent',    color: '#8B5CF6' },
+const TYPE_OPTIONS: { label: string; sublabel: string; value: OperationType; color: string; icon: keyof typeof Feather.glyphMap }[] = [
+  { label: 'Income',  sublabel: 'Money in',     value: 'income',  color: '#22C55E', icon: 'trending-up' },
+  { label: 'Expense', sublabel: 'Money out',     value: 'expense', color: '#EF4444', icon: 'trending-down' },
+  { label: 'Debt',    sublabel: 'Borrowed',      value: 'debt',    color: '#F97316', icon: 'credit-card' },
+  { label: 'Lent',    sublabel: 'Given to others', value: 'lent', color: '#8B5CF6', icon: 'send' },
 ];
 
 function formatDateInput(date: Date): string {
@@ -102,10 +102,7 @@ export default function AddOperationScreen() {
           {isEdit ? 'Edit Operation' : 'New Operation'}
         </Text>
         {isEdit ? (
-          <Pressable
-            onPress={() => setShowDeleteConfirm(true)}
-            style={styles.headerBtn}
-          >
+          <Pressable onPress={() => setShowDeleteConfirm(true)} style={styles.headerBtn}>
             <Feather name="trash-2" size={20} color="#EF4444" />
           </Pressable>
         ) : (
@@ -123,31 +120,40 @@ export default function AddOperationScreen() {
         <View style={[styles.card, { backgroundColor: colors.card }]}>
           <Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>TYPE</Text>
           <View style={styles.typeGrid}>
-            {TYPE_OPTIONS.map((opt) => {
-              const active = type === opt.value;
-              return (
-                <TouchableOpacity
-                  key={opt.value}
-                  style={[
-                    styles.typeBtn,
-                    { borderColor: active ? opt.color : colors.border },
-                    active && { backgroundColor: opt.color + '12' },
-                  ]}
-                  onPress={() => setType(opt.value)}
-                >
-                  <View style={[styles.typeDot, { backgroundColor: opt.color }]} />
-                  <View style={styles.typeLabelWrap}>
-                    <Text style={[styles.typeBtnLabel, { color: active ? opt.color : colors.foreground }]}>
-                      {opt.label}
-                    </Text>
-                    <Text style={[styles.typeBtnSub, { color: colors.mutedForeground }]}>
-                      {opt.sublabel}
-                    </Text>
-                  </View>
-                  {active && <Feather name="check" size={14} color={opt.color} />}
-                </TouchableOpacity>
-              );
-            })}
+            {[TYPE_OPTIONS.slice(0, 2), TYPE_OPTIONS.slice(2, 4)].map((row, rowIdx) => (
+              <View key={rowIdx} style={styles.typeRow}>
+                {row.map((opt) => {
+                  const active = type === opt.value;
+                  return (
+                    <TouchableOpacity
+                      key={opt.value}
+                      style={[
+                        styles.typeCard,
+                        { borderColor: active ? opt.color : colors.border, backgroundColor: colors.background },
+                        active && { backgroundColor: opt.color + '12', borderColor: opt.color },
+                      ]}
+                      onPress={() => setType(opt.value)}
+                      activeOpacity={0.75}
+                    >
+                      <View style={[styles.typeIconCircle, { backgroundColor: opt.color + '20' }]}>
+                        <Feather name={opt.icon} size={18} color={opt.color} />
+                      </View>
+                      <Text style={[styles.typeCardLabel, { color: active ? opt.color : colors.foreground }]}>
+                        {opt.label}
+                      </Text>
+                      <Text style={[styles.typeCardSub, { color: colors.mutedForeground }]}>
+                        {opt.sublabel}
+                      </Text>
+                      {active && (
+                        <View style={[styles.typeCheckMark, { backgroundColor: opt.color }]}>
+                          <Feather name="check" size={10} color="#fff" />
+                        </View>
+                      )}
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            ))}
           </View>
         </View>
 
@@ -217,17 +223,6 @@ export default function AddOperationScreen() {
         >
           <Text style={styles.saveBtnText}>{isEdit ? 'Save Changes' : 'Add Operation'}</Text>
         </TouchableOpacity>
-
-        {isEdit && (
-          <TouchableOpacity
-            style={[styles.deleteBtn, { borderColor: '#EF4444' }]}
-            onPress={() => setShowDeleteConfirm(true)}
-            activeOpacity={0.8}
-          >
-            <Feather name="trash-2" size={16} color="#EF4444" />
-            <Text style={styles.deleteBtnText}>Delete Operation</Text>
-          </TouchableOpacity>
-        )}
       </ScrollView>
 
       <ConfirmDialog
@@ -264,20 +259,38 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   sectionTitle: { fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1 },
-  typeGrid: { gap: 8 },
-  typeBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 13,
+  typeGrid: { gap: 10 },
+  typeRow: { flexDirection: 'row', gap: 10 },
+  typeCard: {
+    flex: 1,
+    borderRadius: 16,
     borderWidth: 1.5,
-    gap: 10,
+    padding: 14,
+    gap: 6,
+    alignItems: 'flex-start',
+    position: 'relative',
+    overflow: 'hidden',
   },
-  typeDot: { width: 8, height: 8, borderRadius: 4, flexShrink: 0 },
-  typeLabelWrap: { flex: 1 },
-  typeBtnLabel: { fontSize: 14, fontFamily: 'Inter_600SemiBold' },
-  typeBtnSub: { fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 1 },
+  typeIconCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 2,
+  },
+  typeCardLabel: { fontSize: 14, fontFamily: 'Inter_700Bold' },
+  typeCardSub: { fontSize: 11, fontFamily: 'Inter_400Regular' },
+  typeCheckMark: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   field: { gap: 6 },
   label: { fontSize: 13, fontFamily: 'Inter_500Medium' },
   input: {
@@ -316,14 +329,4 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   saveBtnText: { color: '#fff', fontSize: 16, fontFamily: 'Inter_700Bold' },
-  deleteBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    paddingVertical: 14,
-  },
-  deleteBtnText: { color: '#EF4444', fontSize: 15, fontFamily: 'Inter_600SemiBold' },
 });

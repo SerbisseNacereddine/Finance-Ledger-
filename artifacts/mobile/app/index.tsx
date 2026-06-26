@@ -14,7 +14,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BalanceCard from '@/components/BalanceCard';
 import EmptyState from '@/components/EmptyState';
 import OperationItem from '@/components/OperationItem';
-import PieChartView from '@/components/PieChartView';
 import SearchBar from '@/components/SearchBar';
 import SegmentedControl from '@/components/SegmentedControl';
 import StatCard from '@/components/StatCard';
@@ -113,18 +112,6 @@ export default function HomeScreen() {
             />
           </View>
         </View>
-
-        {hasData && (
-          <View style={[styles.card, { backgroundColor: colors.card }]}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Overview</Text>
-            <PieChartView
-              income={totals.income}
-              expense={totals.expense}
-              debt={totals.debt}
-              lent={totals.lent}
-            />
-          </View>
-        )}
 
         <View style={styles.recentHeader}>
           <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Recent Operations</Text>
