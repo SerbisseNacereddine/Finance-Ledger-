@@ -37,7 +37,7 @@ export function computeTotals(operations: Operation[]) {
     else if (op.type === 'expense') expense += op.amount;
     else if (op.type === 'debt') debt += op.amount;
   }
-  return { income, expense, debt, balance: income - expense - debt };
+  return { income, expense, debt, balance: income - expense + debt };
 }
 
 export function groupByHour(operations: Operation[]): { label: string; value: number }[] {

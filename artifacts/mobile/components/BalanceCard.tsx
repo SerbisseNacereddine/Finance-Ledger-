@@ -2,10 +2,18 @@ import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 
-import { formatCurrency } from '@/utils/formatters';
+import { formatNumber } from '@/utils/formatters';
 
 interface Props {
   balance: number;
+}
+
+function getAmountFontSize(value: number): number {
+  const len = formatNumber(Math.abs(value)).replace(/\s/g, '').length;
+  if (len <= 6) return 38;
+  if (len <= 9) return 30;
+  if (len <= 12) return 24;
+  return 20;
 }
 
 export default function BalanceCard({ balance }: Props) {
@@ -20,6 +28,7 @@ export default function BalanceCard({ balance }: Props) {
   }, []);
 
   const isNegative = balance < 0;
+  const fontSize = getAmountFontSize(balance);
 
   return (
     <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
@@ -35,11 +44,12 @@ export default function BalanceCard({ balance }: Props) {
             <Text style={styles.badgeText}>DZD</Text>
           </View>
         </View>
-        <Text style={styles.amount} numberOfLines={1} adjustsFontSizeToFit>
-          {formatCurrency(Math.abs(balance))}
+        <Text style={[styles.amount, { fontSize }]}>
+          {formatNumber(Math.abs(balance))}
         </Text>
+        <Text style={styles.currencyLine}>Algerian Dinar (DZD)</Text>
         {isNegative && (
-          <Text style={styles.negativeLabel}>You are in debt</Text>
+          <Text style={styles.negativeLabel}>Balance is negative</Text>
         )}
         <View style={styles.decorCircle} />
         <View style={styles.decorCircle2} />
@@ -60,7 +70,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 10,
   },
   label: {
     color: 'rgba(255,255,255,0.7)',
@@ -82,9 +92,14 @@ const styles = StyleSheet.create({
   },
   amount: {
     color: '#FFFFFF',
-    fontSize: 36,
     fontFamily: 'Inter_700Bold',
-    letterSpacing: -1,
+    letterSpacing: -0.5,
+  },
+  currencyLine: {
+    color: 'rgba(255,255,255,0.5)',
+    fontSize: 12,
+    fontFamily: 'Inter_400Regular',
+    marginTop: 2,
   },
   negativeLabel: {
     color: '#FF7675',

@@ -31,9 +31,9 @@ export default function OperationItem({ operation, onDelete, onEdit }: Props) {
       outputRange: [80, 0],
     });
     return (
-      <Animated.View style={[styles.deleteAction, { transform: [{ translateX }] }]}>
+      <Animated.View style={[styles.swipeDeleteAction, { transform: [{ translateX }] }]}>
         <TouchableOpacity
-          style={styles.deleteBtn}
+          style={styles.swipeDeleteBtn}
           onPress={() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
             swipeableRef.current?.close();
@@ -56,6 +56,7 @@ export default function OperationItem({ operation, onDelete, onEdit }: Props) {
         <View style={[styles.iconWrap, { backgroundColor: config.color + '18' }]}>
           <Feather name={config.icon} size={18} color={config.color} />
         </View>
+
         <View style={styles.info}>
           <Text style={[styles.title, { color: colors.foreground }]} numberOfLines={1}>
             {operation.title}
@@ -64,9 +65,23 @@ export default function OperationItem({ operation, onDelete, onEdit }: Props) {
             {formatDate(operation.date)}
           </Text>
         </View>
-        <Text style={[styles.amount, { color: config.color }]}>
-          {operation.type === 'income' ? '+' : '-'}{formatCurrency(operation.amount)}
-        </Text>
+
+        <View style={styles.rightSection}>
+          <Text style={[styles.amount, { color: config.color }]} numberOfLines={2}>
+            {operation.type === 'income' ? '+' : '-'}{'\n'}{formatCurrency(operation.amount)}
+          </Text>
+        </View>
+
+        <TouchableOpacity
+          style={[styles.deleteBtn, { backgroundColor: '#FEE2E2' }]}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            onDelete(operation.id);
+          }}
+          hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
+        >
+          <Feather name="trash-2" size={15} color="#EF4444" />
+        </TouchableOpacity>
       </TouchableOpacity>
     </Swipeable>
   );
@@ -76,39 +91,56 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    gap: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 10,
   },
   iconWrap: {
-    width: 42,
-    height: 42,
-    borderRadius: 13,
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
+    flexShrink: 0,
   },
   info: {
     flex: 1,
     gap: 3,
+    minWidth: 0,
   },
   title: {
-    fontSize: 15,
+    fontSize: 14,
     fontFamily: 'Inter_500Medium',
   },
   date: {
-    fontSize: 12,
+    fontSize: 11,
     fontFamily: 'Inter_400Regular',
   },
-  amount: {
-    fontSize: 15,
-    fontFamily: 'Inter_700Bold',
+  rightSection: {
+    alignItems: 'flex-end',
+    flexShrink: 0,
+    maxWidth: 110,
   },
-  deleteAction: {
+  amount: {
+    fontSize: 13,
+    fontFamily: 'Inter_700Bold',
+    textAlign: 'right',
+    lineHeight: 18,
+  },
+  deleteBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  swipeDeleteAction: {
     width: 72,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  deleteBtn: {
+  swipeDeleteBtn: {
     width: 56,
     height: 56,
     borderRadius: 16,
