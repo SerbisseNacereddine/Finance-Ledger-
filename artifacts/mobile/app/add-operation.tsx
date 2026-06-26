@@ -119,41 +119,32 @@ export default function AddOperationScreen() {
       >
         <View style={[styles.card, { backgroundColor: colors.card }]}>
           <Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>TYPE</Text>
-          <View style={styles.typeGrid}>
-            {[TYPE_OPTIONS.slice(0, 2), TYPE_OPTIONS.slice(2, 4)].map((row, rowIdx) => (
-              <View key={rowIdx} style={styles.typeRow}>
-                {row.map((opt) => {
-                  const active = type === opt.value;
-                  return (
-                    <TouchableOpacity
-                      key={opt.value}
-                      style={[
-                        styles.typeCard,
-                        { borderColor: active ? opt.color : colors.border, backgroundColor: colors.background },
-                        active && { backgroundColor: opt.color + '12', borderColor: opt.color },
-                      ]}
-                      onPress={() => setType(opt.value)}
-                      activeOpacity={0.75}
-                    >
-                      <View style={[styles.typeIconCircle, { backgroundColor: opt.color + '20' }]}>
-                        <Feather name={opt.icon} size={18} color={opt.color} />
-                      </View>
-                      <Text style={[styles.typeCardLabel, { color: active ? opt.color : colors.foreground }]}>
-                        {opt.label}
-                      </Text>
-                      <Text style={[styles.typeCardSub, { color: colors.mutedForeground }]}>
-                        {opt.sublabel}
-                      </Text>
-                      {active && (
-                        <View style={[styles.typeCheckMark, { backgroundColor: opt.color }]}>
-                          <Feather name="check" size={10} color="#fff" />
-                        </View>
-                      )}
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-            ))}
+          <View style={styles.chipRow}>
+            {TYPE_OPTIONS.map((opt) => {
+              const active = type === opt.value;
+              return (
+                <TouchableOpacity
+                  key={opt.value}
+                  style={[
+                    styles.chip,
+                    active
+                      ? { backgroundColor: opt.color + '18', borderColor: opt.color }
+                      : { backgroundColor: 'transparent', borderColor: colors.border },
+                  ]}
+                  onPress={() => setType(opt.value)}
+                  activeOpacity={0.7}
+                >
+                  <Text
+                    style={[
+                      styles.chipText,
+                      { color: active ? opt.color : colors.mutedForeground },
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </View>
 
@@ -259,38 +250,16 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   sectionTitle: { fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1 },
-  typeGrid: { gap: 10 },
-  typeRow: { flexDirection: 'row', gap: 10 },
-  typeCard: {
+  chipRow: { flexDirection: 'row', gap: 8 },
+  chip: {
     flex: 1,
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1.5,
-    padding: 14,
-    gap: 6,
-    alignItems: 'flex-start',
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  typeIconCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 11,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 2,
-  },
-  typeCardLabel: { fontSize: 14, fontFamily: 'Inter_700Bold' },
-  typeCardSub: { fontSize: 11, fontFamily: 'Inter_400Regular' },
-  typeCheckMark: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-    width: 18,
-    height: 18,
-    borderRadius: 9,
+    paddingVertical: 9,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  chipText: { fontSize: 13, fontFamily: 'Inter_600SemiBold' },
   field: { gap: 6 },
   label: { fontSize: 13, fontFamily: 'Inter_500Medium' },
   input: {

@@ -6,13 +6,13 @@ import { Swipeable } from 'react-native-gesture-handler';
 
 import { useColors } from '@/hooks/useColors';
 import { Operation } from '@/types';
-import { formatCurrency, formatDate } from '@/utils/formatters';
+import { formatDate, formatNumber } from '@/utils/formatters';
 
 const TYPE_CONFIG = {
-  income:  { color: '#22C55E', icon: 'arrow-down-left' as const, label: 'Income' },
-  expense: { color: '#EF4444', icon: 'arrow-up-right' as const,  label: 'Expense' },
-  debt:    { color: '#F97316', icon: 'credit-card' as const,     label: 'Debt' },
-  lent:    { color: '#8B5CF6', icon: 'send' as const,            label: 'Money Lent' },
+  income:  { color: '#22C55E', icon: 'arrow-down-left' as const, label: 'Income',     sign: '+' },
+  expense: { color: '#EF4444', icon: 'arrow-up-right' as const,  label: 'Expense',    sign: '−' },
+  debt:    { color: '#F97316', icon: 'credit-card' as const,     label: 'Debt',       sign: '+' },
+  lent:    { color: '#8B5CF6', icon: 'send' as const,            label: 'Money Lent', sign: '−' },
 };
 
 interface Props {
@@ -63,14 +63,9 @@ export default function OperationItem({ operation, onDelete, onEdit }: Props) {
         </Text>
       </View>
 
-      <View style={styles.rightSection}>
-        <Text style={[styles.sign, { color: config.color }]}>
-          {operation.type === 'income' ? '+' : '−'}
-        </Text>
-        <Text style={[styles.amount, { color: config.color }]} numberOfLines={2}>
-          {formatCurrency(operation.amount)}
-        </Text>
-      </View>
+      <Text style={[styles.amount, { color: config.color }]} numberOfLines={1}>
+        {config.sign} {formatNumber(operation.amount)}
+      </Text>
     </TouchableOpacity>
   );
 
@@ -112,17 +107,10 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: 'Inter_400Regular',
   },
-  rightSection: {
-    alignItems: 'flex-end',
-    flexShrink: 0,
-  },
-  sign: {
-    fontSize: 11,
-    fontFamily: 'Inter_400Regular',
-  },
   amount: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'Inter_700Bold',
+    flexShrink: 0,
     textAlign: 'right',
   },
   swipeAction: {
