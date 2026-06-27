@@ -70,15 +70,15 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 20,
     padding: 14,
-    paddingBottom: 18,
-    minHeight: 130,
+    paddingBottom: 20,
+    height: 118,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 8,
     elevation: 3,
-    gap: 3,
-    position: 'relative',
+    overflow: 'hidden',
+    gap: 4,
   },
   iconCircle: {
     width: 36,
@@ -97,14 +97,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Inter_700Bold',
     letterSpacing: -0.3,
-    lineHeight: 24,
-    paddingBottom: 4,
   },
   currency: {
     fontSize: 10,
     fontFamily: 'Inter_400Regular',
     letterSpacing: 0.5,
-    marginTop: 2,
+    marginTop: -2,
   },
   accent: {
     position: 'absolute',
@@ -112,7 +110,5 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 3,
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
   },
 });
