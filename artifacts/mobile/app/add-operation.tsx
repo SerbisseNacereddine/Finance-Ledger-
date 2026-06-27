@@ -154,7 +154,7 @@ export default function AddOperationScreen() {
           <View style={styles.field}>
             <Text style={[styles.label, { color: colors.foreground }]}>Title *</Text>
             <TextInput
-              style={[styles.input, { color: colors.foreground, borderColor: errors.title ? '#EF4444' : colors.border }]}
+              style={[styles.input, { color: colors.foreground, borderColor: errors.title ? '#EF4444' : colors.border, outline: 'none' } as any]}
               value={title}
               onChangeText={(v) => { setTitle(v); setErrors((e) => ({ ...e, title: '' })); }}
               placeholder="e.g. Salary, Groceries"
@@ -168,7 +168,7 @@ export default function AddOperationScreen() {
             <Text style={[styles.label, { color: colors.foreground }]}>Amount *</Text>
             <View style={[styles.amountWrap, { borderColor: errors.amount ? '#EF4444' : colors.border }]}>
               <TextInput
-                style={[styles.amountInput, { color: colors.foreground }]}
+                style={[styles.amountInput, { color: colors.foreground, outline: 'none' } as any]}
                 value={amount}
                 onChangeText={(v) => { setAmount(v); setErrors((e) => ({ ...e, amount: '' })); }}
                 placeholder="0"
@@ -184,7 +184,7 @@ export default function AddOperationScreen() {
           <View style={styles.field}>
             <Text style={[styles.label, { color: colors.foreground }]}>Date</Text>
             <TextInput
-              style={[styles.input, { color: colors.foreground, borderColor: colors.border }]}
+              style={[styles.input, { color: colors.foreground, borderColor: colors.border, outline: 'none' } as any]}
               value={date}
               onChangeText={setDate}
               placeholder="YYYY-MM-DD"
@@ -195,7 +195,7 @@ export default function AddOperationScreen() {
           <View style={styles.field}>
             <Text style={[styles.label, { color: colors.foreground }]}>Note (optional)</Text>
             <TextInput
-              style={[styles.input, styles.textArea, { color: colors.foreground, borderColor: colors.border }]}
+              style={[styles.input, styles.textArea, { color: colors.foreground, borderColor: colors.border, outline: 'none' } as any]}
               value={note}
               onChangeText={setNote}
               placeholder="Add a note..."

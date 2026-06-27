@@ -16,7 +16,7 @@ export default function SearchBar({ value, onChange, placeholder = 'Search opera
     <View style={[styles.container, { backgroundColor: colors.muted }]}>
       <Feather name="search" size={16} color={colors.mutedForeground} />
       <TextInput
-        style={[styles.input, { color: colors.foreground }]}
+        style={[styles.input, { color: colors.foreground, outline: 'none' } as any]}
         value={value}
         onChangeText={onChange}
         placeholder={placeholder}
