@@ -5,13 +5,6 @@ import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { formatNumber } from '@/utils/formatters';
 
-function getAmountFontSize(value: number): number {
-  const digits = formatNumber(value).replace(/\s/g, '').length;
-  if (digits <= 6) return 16;
-  if (digits <= 9) return 13;
-  return 11;
-}
-
 interface Props {
   title: string;
   amount: number;
@@ -57,7 +50,7 @@ export default function StatCard({ title, amount, color, icon, onPress, delay = 
         </View>
         <Text style={[styles.title, { color: colors.mutedForeground }]}>{title}</Text>
         <Text
-          style={[styles.amount, { color: colors.foreground, fontSize: getAmountFontSize(amount) }]}
+          style={[styles.amount, { color: colors.foreground }]}
           numberOfLines={1}
           ellipsizeMode="tail"
         >
@@ -78,7 +71,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 14,
     paddingBottom: 20,
-    height: 130,
+    height: 118,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
