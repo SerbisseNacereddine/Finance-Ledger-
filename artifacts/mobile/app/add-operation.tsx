@@ -254,18 +254,11 @@ const styles = StyleSheet.create({
   chip: {
     flex: 1,
     borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 4,
+    paddingVertical: 9,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 44,
   },
-  chipText: {
-    fontSize: 15,
-    fontFamily: 'Inter_600SemiBold',
-    textAlign: 'center',
-    lineHeight: 20,
-  },
+  chipText: { fontSize: 13, fontFamily: 'Inter_600SemiBold' },
   field: { gap: 6 },
   label: { fontSize: 13, fontFamily: 'Inter_500Medium' },
   input: {
