@@ -56,6 +56,7 @@ export default function StatCard({ title, amount, color, icon, onPress, delay = 
         >
           {formatNumber(amount)}
         </Text>
+
         <Text style={[styles.currency, { color: colors.mutedForeground }]}>DZD</Text>
         <View style={[styles.accent, { backgroundColor: color }]} />
       </Pressable>
@@ -70,7 +71,6 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 20,
     padding: 14,
-    paddingBottom: 20,
     height: 118,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -78,7 +78,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 3,
     overflow: 'hidden',
-    gap: 4,
   },
   iconCircle: {
     width: 36,
@@ -86,12 +85,13 @@ const styles = StyleSheet.create({
     borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 2,
+    marginBottom: 6,
   },
   title: {
     fontSize: 11,
     fontFamily: 'Inter_500Medium',
     letterSpacing: 0.2,
+    marginBottom: 2,
   },
   amount: {
     fontSize: 16,
@@ -99,10 +99,12 @@ const styles = StyleSheet.create({
     letterSpacing: -0.3,
   },
   currency: {
+    position: 'absolute',
+    bottom: 14,
+    left: 14,
     fontSize: 10,
     fontFamily: 'Inter_400Regular',
     letterSpacing: 0.5,
-    marginTop: -2,
   },
   accent: {
     position: 'absolute',
