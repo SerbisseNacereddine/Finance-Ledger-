@@ -97,12 +97,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Inter_700Bold',
     letterSpacing: -0.3,
+    lineHeight: 22,
   },
   currency: {
     fontSize: 10,
     fontFamily: 'Inter_400Regular',
     letterSpacing: 0.5,
-    marginTop: -2,
+    marginTop: 4,
   },
   accent: {
     position: 'absolute',
