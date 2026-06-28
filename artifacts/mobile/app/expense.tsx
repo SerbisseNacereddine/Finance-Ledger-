@@ -13,7 +13,7 @@ import SegmentedControl from '@/components/SegmentedControl';
 import { useOperations } from '@/contexts/OperationsContext';
 import { useColors } from '@/hooks/useColors';
 import { Operation, TimeFilter } from '@/types';
-import { formatCurrency } from '@/utils/formatters';
+import { formatNumber } from '@/utils/formatters';
 import { filterByTime, filterByType } from '@/utils/filters';
 
 const COLOR = '#EF4444';
@@ -65,7 +65,8 @@ export default function ExpenseScreen() {
 
         <View style={[styles.totalCard, { backgroundColor: COLOR + '15' }]}>
           <Text style={[styles.totalLabel, { color: COLOR }]}>Total Expense</Text>
-          <Text style={[styles.totalAmount, { color: COLOR }]}>{formatCurrency(total)}</Text>
+          <Text style={[styles.totalAmount, { color: COLOR }]}>{formatNumber(total)}</Text>
+          <Text style={[styles.totalNote, { color: COLOR + 'AA' }]}>Total money you spent</Text>
         </View>
 
         <SearchBar value={search} onChange={setSearch} />
@@ -108,6 +109,7 @@ const styles = StyleSheet.create({
   totalCard: { borderRadius: 20, padding: 20, gap: 4, alignItems: 'center' },
   totalLabel: { fontSize: 13, fontFamily: 'Inter_500Medium' },
   totalAmount: { fontSize: 32, fontFamily: 'Inter_700Bold', letterSpacing: -1 },
+  totalNote: { fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 2 },
   listCard: {
     borderRadius: 20,
     overflow: 'hidden',

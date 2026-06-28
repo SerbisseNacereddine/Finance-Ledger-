@@ -12,7 +12,7 @@ import SegmentedControl from '@/components/SegmentedControl';
 import { useOperations } from '@/contexts/OperationsContext';
 import { useColors } from '@/hooks/useColors';
 import { Operation, TimeFilter } from '@/types';
-import { formatCurrency } from '@/utils/formatters';
+import { formatNumber } from '@/utils/formatters';
 import { filterByTime, filterByType } from '@/utils/filters';
 
 const COLOR = '#8B5CF6';
@@ -59,8 +59,8 @@ export default function LentScreen() {
 
         <View style={[styles.totalCard, { backgroundColor: COLOR + '15' }]}>
           <Text style={[styles.totalLabel, { color: COLOR }]}>Total Money Lent</Text>
-          <Text style={[styles.totalAmount, { color: COLOR }]}>{formatCurrency(total)}</Text>
-          <Text style={[styles.totalNote, { color: COLOR + 'AA' }]}>Deducted from your balance</Text>
+          <Text style={[styles.totalAmount, { color: COLOR }]}>{formatNumber(total)}</Text>
+          <Text style={[styles.totalNote, { color: COLOR + 'AA' }]}>Money you lent to others</Text>
         </View>
 
         <SearchBar value={search} onChange={setSearch} />
